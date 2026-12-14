@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avenue du RAG — TP_RAG · EST Safi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== Écran d'accueil Hero RAG TP (style GameBoy néon sur nos maisons 3D) ===== -->
+<section id="screen-welcome">
+  <button id="btn-theme-welcome" class="welcome-theme-btn" title="Mode Nuit / Jour">☀️</button>
+  <div class="hero-stage">
+    <div class="hero-brand">EST SAFI · OPTION IA</div>
+    <h1 class="hero-title">RAG TP</h1>
+    <p class="hero-sub">YOUR AI JOURNEY WITH RAG</p>
+
+    <div class="hero-center">
+      <div class="hero-badges left">
+        <div class="rag-pill"><span>✂️</span><div><b>Document</b><small>Chunking</small></div></div>
+        <div class="rag-pill"><span>🧭</span><div><b>Embeddings</b><small>&amp; Vecteurs</small></div></div>
+      </div>
+
+      <div class="gameboy-card" id="btn-welcome-console" title="Cliquer pour jouer">
+        <div class="gb-screen">
+          <div class="gb-screen-top">● RAG ENGINE v2.0</div>
+          <div class="gb-screen-main">RETRIEVAL<br><b>AUGMENTED</b><br>GENERATION</div>
+        </div>
+        <div class="gb-controls">
+          <div class="gb-dpad">✚</div>
+          <div class="gb-btns">
+            <span class="gb-dot"></span>
+            <span class="gb-dot"></span>
+            <span class="gb-tri">▶</span>
+          </div>
+        </div>
+        <div class="gb-speaker"><span></span><span></span><span></span></div>
+      </div>
+
+      <div class="hero-badges right">
+        <div class="rag-pill"><span>🗄️</span><div><b>Vector DB</b><small>&amp; Index HNSW</small></div></div>
+        <div class="rag-pill"><span>🎯</span><div><b>Hybrid Search</b><small>&amp; RAGAS</small></div></div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center">
+      <button id="btn-welcome-start" class="hero-play-btn">PLAY ▶</button>
+      <button id="btn-welcome-resume" class="btn glass-btn hidden" style="padding:14px 22px;border-radius:999px;font-weight:700"></button>
+    </div>
+    <div class="hero-foot">BUILD, RETRIEVE &amp; MASTER RAG IN 3D!</div>
+  </div>
+</section>
+
+<!-- ===== Écran de sélection de l'étudiant (rue & maisons 3D visibles derrière) ===== -->
+<section id="screen-select" class="hidden">
+  <div class="select-wrap">
+    <header class="select-header">
+      <div>
+        <h1>Avenue du RAG <span>— TP_RAG</span></h1>
+        <p>EST Safi · Génie Informatique · Option IA</p>
+      </div>
+      <div class="header-actions">
+        <button id="btn-back-welcome" class="btn small glass-btn">← Accueil</button>
+        <button id="btn-theme" class="btn small glass-btn" title="Basculer Mode Nuit / Mode Jour">☀️ Mode Jour</button>
+      </div>
+    </header>
+    <div class="select-body" id="select-body">
+      <div class="select-list">
+        <input id="search" type="search" placeholder="🔍 Tape ton nom ou prénom…" autocomplete="off">
+        <div id="student-grid"></div>
+      </div>
+      <aside class="select-card hidden" id="select-card">
+        <canvas id="preview" width="520" height="520"></canvas>
+        <div id="card-info"></div>
+        <button id="btn-start" class="btn primary" disabled>Entrer dans TP_RAG ▶</button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Jeu 3D ===== -->
+<canvas id="game"></canvas>
+
+<div id="hud" class="hidden">
+  <div class="hud-left">
+    <div id="hud-name"></div>
+    <div id="hud-title"></div>
+  </div>
+  <div class="hud-center">
+    <div class="bar"><div id="hud-bar"></div></div>
+    <div id="hud-progress"></div>
+  </div>
+  <div class="hud-right">
+    <button id="btn-theme-hud" class="btn small" title="Mode Nuit / Jour">☀️</button>
+    <button id="btn-code" class="btn small" title="Changer mon code">🔑 Mon code</button>
+    <button id="btn-help" class="btn small">?</button>
+    <button id="btn-switch" class="btn small">Changer d'étudiant</button>
+  </div>
+</div>
+
+<div id="prompt" class="hidden"></div>
+<div id="toast" class="hidden"></div>
+
+<div id="touch" class="hidden">
+  <div class="dpad">
+    <button data-dx="0" data-dz="-1" class="up">▲</button>
+    <button data-dx="-1" data-dz="0" class="left">◀</button>
+    <button data-dx="1" data-dz="0" class="right">▶</button>
+    <button data-dx="0" data-dz="1" class="down">▼</button>
+  </div>
+  <button id="touch-e" class="btn primary">E</button>
+</div>
+
+<!-- ===== Modale (QCM / TP / aide) ===== -->
+<div id="modal" class="hidden">
+  <div id="modal-box">
+    <button id="modal-close" class="btn small">✕ Fermer</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<!-- ===== Écran FINALE / THE END (même style Hero que l'écran d'accueil) ===== -->
+<section id="screen-finale" class="hidden">
+  <div class="hero-stage">
+    <div class="hero-brand">EST SAFI · OPTION IA · FINALE</div>
+    <h1 class="hero-title finale-title">THE END</h1>
+    <p class="hero-sub" id="finale-student-sub">FINALE — FÉLICITATIONS !</p>
+
+    <div class="hero-center">
+      <div class="hero-badges left">
+        <div class="rag-pill"><span>🚪</span><div><b>Portes</b><small id="fin-doors">6/6 Terminées</small></div></div>
+        <div class="rag-pill"><span>📝</span><div><b>Fautes QCM</b><small id="fin-qcm">0 faute</small></div></div>
+      </div>
+
+      <div class="gameboy-card finale-gb">
+        <div class="gb-screen">
+          <div class="gb-screen-top">★ SCORE FINAL ★</div>
+          <div class="gb-screen-main finale-gb-score">
+            <span id="fin-score-pct">100%</span>
+            <div id="fin-note20" class="finale-note20">20.00 / 20</div>
+            <small id="fin-mention">EXCELLENT 🌟</small>
+          </div>
+        </div>
+        <div class="gb-controls">
+          <div class="gb-dpad">✚</div>
+          <div class="gb-btns">
+            <span class="gb-dot"></span>
+            <span class="gb-dot"></span>
+            <span class="gb-tri">🏆</span>
+          </div>
+        </div>
+        <div class="gb-speaker"><span></span><span></span><span></span></div>
+      </div>
+
+      <div class="hero-badges right">
+        <div class="rag-pill"><span>💻</span><div><b>Erreurs TP</b><small id="fin-tp">0 erreur</small></div></div>
+        <div class="rag-pill"><span>🏆</span><div><b>Véhicule Final</b><small id="fin-vehicle">🚀 Jet RAG</small></div></div>
+      </div>
+    </div>
+
+    <div class="finale-actions">
+      <button id="btn-finale-pdf" class="hero-play-btn finale-pdf-btn">📄 EXPORTER PDF</button>
+      <button id="btn-finale-back" class="hero-play-btn finale-btn">🌲 FINALE · LA FORÊT ▶</button>
+    </div>
+    <div class="hero-foot">MISSION ACCOMPLIE · YOU MASTERED RAG IN 3D!</div>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="students.js"></script>
+<script src="chapters.js"></script>
+<script src="qcm_human.js"></script>
+<script src="world3d.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
